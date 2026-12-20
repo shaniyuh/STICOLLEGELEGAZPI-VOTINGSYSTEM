@@ -1,0 +1,159 @@
+/* ===== Global dark theme (static – never rewritten by JS) ===== */
+html[data-theme="dark"] {
+  --background: #0B1220;
+  --foreground: #E8EEF7;
+  --card: #121C2E;
+  --card-foreground: #E8EEF7;
+  --popover: #121C2E;
+  --popover-foreground: #E8EEF7;
+  --muted: #1A2740;
+  --muted-foreground: #A8B8CC;
+  --border: #2A3B55;
+  --input: #2A3B55;
+  --secondary: #16263F;
+  --secondary-foreground: #D6E4F7;
+  --accent: #1E3A5F;
+  --accent-foreground: #E8EEF7;
+  --primary: #3B82F6;
+  --primary-foreground: #FFFFFF;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --ring: #3B82F6;
+  --shadow-color: rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background-color: #0B1220;
+  color: #E8EEF7;
+}
+html[data-theme="dark"] .bg-background { background-color: #0B1220 !important; }
+html[data-theme="dark"] .bg-card { background-color: #121C2E !important; color: #E8EEF7 !important; }
+html[data-theme="dark"] .bg-muted { background-color: #1A2740 !important; }
+html[data-theme="dark"] .bg-secondary { background-color: #16263F !important; color: #D6E4F7 !important; }
+html[data-theme="dark"] .text-foreground { color: #E8EEF7 !important; }
+html[data-theme="dark"] .text-muted-foreground { color: #A8B8CC !important; }
+html[data-theme="dark"] .text-secondary-foreground { color: #D6E4F7 !important; }
+html[data-theme="dark"] .text-accent-foreground { color: #E8EEF7 !important; }
+html[data-theme="dark"] .border-border,
+html[data-theme="dark"] .border-input { border-color: #2A3B55 !important; }
+html[data-theme="dark"] header.bg-card,
+html[data-theme="dark"] footer {
+  background-color: #121C2E !important;
+  border-color: #2A3B55 !important;
+}
+html[data-theme="dark"] main { color: #E8EEF7; }
+html[data-theme="dark"] main h1,
+html[data-theme="dark"] main h2,
+html[data-theme="dark"] main h3,
+html[data-theme="dark"] main h4,
+html[data-theme="dark"] main .font-heading { color: #E8EEF7 !important; }
+html[data-theme="dark"] main input,
+html[data-theme="dark"] main select,
+html[data-theme="dark"] main textarea,
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  color: #E8EEF7 !important;
+  background-color: #0F1A2B !important;
+  border-color: #2A3B55 !important;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #7B8FA8 !important;
+  opacity: 1;
+}
+html[data-theme="dark"] main table th { color: #A8B8CC !important; }
+html[data-theme="dark"] main table td { color: #E8EEF7 !important; }
+html[data-theme="dark"] main .text-primary { color: #60A5FA !important; }
+html[data-theme="dark"] [role="dialog"] {
+  background-color: #121C2E !important;
+  color: #E8EEF7 !important;
+}
+html[data-theme="dark"] aside.bg-foreground,
+html[data-theme="dark"] aside[class*="bg-foreground"],
+html[data-theme="dark"] aside {
+  background-color: #0F172A !important;
+  color: #F1F5F9 !important;
+}
+html[data-theme="dark"] aside a,
+html[data-theme="dark"] aside a span,
+html[data-theme="dark"] aside p,
+html[data-theme="dark"] aside .font-heading,
+html[data-theme="dark"] aside .text-primary-foreground {
+  color: #F1F5F9 !important;
+}
+html[data-theme="dark"] aside a:hover { background-color: rgba(37, 99, 235, 0.35) !important; }
+html[data-theme="dark"] aside a[aria-current="page"],
+html[data-theme="dark"] aside a.bg-primary,
+html[data-theme="dark"] aside a.font-semibold {
+  background-color: #2563EB !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="dark"] aside iconify-icon { color: inherit !important; }
+/* Theme toggle icons */
+.theme-toggle-btn .theme-icon-sun { display: none !important; }
+.theme-toggle-btn .theme-icon-night { display: block !important; }
+html[data-theme="dark"] .theme-toggle-btn .theme-icon-sun { display: block !important; }
+html[data-theme="dark"] .theme-toggle-btn .theme-icon-night { display: none !important; }
+html.compact-ui main td,
+html.compact-ui main th {
+  padding-top: 0.4rem !important;
+  padding-bottom: 0.4rem !important;
+}
+
+/* Password fields: hide the browser's built-in reveal/clear icons (Edge/IE) so
+   only the app's own eye toggle is shown (prevents duplicate icons). */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear,
+input[type="text"]::-ms-clear { display: none !important; }
+input[type="password"]::-webkit-credentials-auto-fill-button { visibility: hidden; pointer-events: none; position: absolute; right: 0; }
+
+/* The login section is always white, in light and dark theme */
+.auth-light {
+  --background: #F8FAFC; --foreground: #0F172A; --card: #FFFFFF; --card-foreground: #0F172A;
+  --muted: #F1F5F9; --muted-foreground: #627188; --secondary: #EFF6FF; --secondary-foreground: #172554;
+  --accent: #FEF3C7; --accent-foreground: #1E293B; --primary: #2563EB; --border: #E2E8F0; --input: #E2E8F0;
+}
+html[data-theme="dark"] .auth-light .bg-card { background-color: #FFFFFF !important; color: #0F172A !important; }
+html[data-theme="dark"] .auth-light .bg-background { background-color: #F8FAFC !important; }
+html[data-theme="dark"] .auth-light .bg-muted { background-color: #F1F5F9 !important; }
+html[data-theme="dark"] .auth-light .bg-secondary { background-color: #EFF6FF !important; color: #172554 !important; }
+html[data-theme="dark"] .auth-light .text-foreground,
+html[data-theme="dark"] .auth-light h1,
+html[data-theme="dark"] .auth-light h2,
+html[data-theme="dark"] .auth-light .font-heading { color: #0F172A !important; }
+html[data-theme="dark"] .auth-light .text-muted-foreground { color: #627188 !important; }
+html[data-theme="dark"] .auth-light .text-secondary-foreground { color: #172554 !important; }
+html[data-theme="dark"] .auth-light .text-primary { color: #2563EB !important; }
+html[data-theme="dark"] .auth-light .bg-primary .text-primary-foreground,
+html[data-theme="dark"] .auth-light .bg-primary h2 { color: #FFFFFF !important; }
+html[data-theme="dark"] .auth-light .border-border,
+html[data-theme="dark"] .auth-light .border-input { border-color: #E2E8F0 !important; }
+html[data-theme="dark"] .auth-light input { color: #0F172A !important; background-color: #F8FAFC !important; border-color: #E2E8F0 !important; }
+html[data-theme="dark"] .auth-light input::placeholder { color: #94A3B8 !important; }
+
+/* ===== Welcome page: photo as full background, login panel on the right ===== */
+/* Stacked layout (tablet / mobile): photo banner on top, login panel below; the page scrolls naturally. */
+.wbg { position: relative; display: grid; grid-template-columns: 1fr; width: 100%; min-width: 0; }
+.wbg-layers { position: relative; overflow: hidden; order: 1; width: 100%; height: min(66.95vw, 50vh); background: #FFFFFF; }
+.wbg-fill { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; filter: blur(3px); transform: scale(1.02); pointer-events: none; user-select: none; }
+.wbg-img { position: absolute; left: 0; bottom: 0; height: 100%; width: auto; max-width: none; display: block; }
+.wbg-panel { order: 2; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 2rem 1.25rem; min-width: 0; }
+
+/* Desktop / laptop: everything fits in one viewport (100dvh). The whole photo is shown (contain, original ratio,
+   so the laptop, tablet and all six students stay visible); the login panel sits in the photo's white area. */
+@media (min-width: 1180px) and (min-height: 560px) {
+  .welcome-page { height: 100dvh; min-height: 0; }
+  .wbg { display: block; flex: 1 1 0; min-height: 0; container-type: size; overflow: hidden; background: #FFFFFF; }
+  .wbg-layers { position: absolute; left: 0; bottom: 0; order: 0; width: min(100cqw, 100cqh * 2576 / 1347); height: 100%; background: transparent; }
+  .wbg-img { width: 100%; height: auto; }
+  .wbg-panel { position: absolute; top: 0; right: 0; bottom: 0; order: 0; width: clamp(340px, calc(100cqw - min(100cqw, 100cqh * 2576 / 1347) * 0.715), 540px); background: transparent; padding: clamp(.25rem, 1.5vh, 1.25rem) 1rem; overflow-y: auto; }
+  .wbg-panel > div { margin-block: auto; }
+  /* Taller-than-photo windows (e.g. 16:10): extend the photo's top edge upward (stretched top strip) and fade it in. */
+  @container (max-aspect-ratio: 1.9) {
+    .wbg-fill { display: block; }
+    .wbg-img { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 2%); mask-image: linear-gradient(to bottom, transparent 0, #000 2%); }
+  }
+}

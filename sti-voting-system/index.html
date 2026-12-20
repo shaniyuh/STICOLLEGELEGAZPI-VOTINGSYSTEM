@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><link href="assets/favicon-32.png" rel="apple-touch-icon"/><link href="assets/favicon-32.png" rel="icon" type="image/png"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Voting System</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Poppins:wght@100..900&amp;family=Fira+Code:wght@300..700&amp;family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" id="theme-fonts" rel="stylesheet"/>
+<script src="js/transitions.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+<style type="text/tailwindcss">
+      @import "tailwindcss";
+      @theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-tertiary: var(--tertiary);
+        --color-tertiary-foreground: var(--tertiary-foreground);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-accent: var(--accent);
+        --color-accent-foreground: var(--accent-foreground);
+        --color-destructive: var(--destructive);
+        --color-destructive-foreground: var(--destructive-foreground);
+        --color-card: var(--card);
+        --color-card-foreground: var(--card-foreground);
+        --color-popover: var(--popover);
+        --color-popover-foreground: var(--popover-foreground);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --color-ring: var(--ring);
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --font-family-sans: var(--font-sans);
+        --font-family-heading: var(--font-heading);
+        --font-family-mono: var(--font-mono);
+        /* Tailwind v4's font namespace is --font-*, NOT --font-family-*.
+         *
+         * Without this line the font-heading utility does not exist at all,
+         * so every h1–h6 the design prompt mandates (font-heading) silently
+         * inherited the body's font-sans. A user could set --font-heading a
+         * dozen times, watch the tool report success, and never see the
+         * typeface change — the "font applied but not reflected" report.
+         *
+         * font-sans and font-mono are Tailwind built-ins and already read
+         * :root, which is why only headings were broken. The fallback chain
+         * keeps themes that never set a heading font rendering the body face
+         * instead of nothing. */
+        --font-heading: var(--font-heading, var(--font-sans, ui-sans-serif, system-ui, sans-serif));
+      }
+
+      /* Every filled surface carries its own text colour.
+       *
+       * Without this, <div class="bg-accent"> inherits --foreground from
+       * <html> — a colour chosen to contrast the PAGE, not the accent fill. On
+       * a dark theme with a bright accent that renders near-white text on
+       * near-white (or near-black on near-black): the invisible text users
+       * report. Pairing each fill with its own foreground makes the readable
+       * result the default instead of something the model has to remember.
+       *
+       * These sit in @layer base deliberately. Any explicit text-* utility is
+       * in @layer utilities and therefore still wins, so an intentional colour
+       * choice is never overridden. The neutral surfaces (background, muted)
+       * are left out: --foreground is already guaranteed readable on those, and
+       * forcing --muted-foreground would wash out headings in muted panels.
+       */
+      @layer base {
+        .bg-card { color: var(--card-foreground); }
+        .bg-popover { color: var(--popover-foreground, var(--card-foreground)); }
+        .bg-primary { color: var(--primary-foreground); }
+        .bg-secondary { color: var(--secondary-foreground); }
+        .bg-accent { color: var(--accent-foreground, var(--foreground)); }
+        .bg-tertiary { color: var(--tertiary-foreground, var(--primary-foreground)); }
+        .bg-destructive { color: var(--destructive-foreground, var(--primary-foreground)); }
+      }
+      :root {
+        --background: #F8FAFC;
+        --foreground: #0F172A;
+        --primary: #2563EB;
+        --primary-foreground: #FFFFFF;
+        --secondary: #EFF6FF;
+        --secondary-foreground: #172554;
+        --tertiary: #2DC653;
+        --muted: #F1F5F9;
+        --muted-foreground: #627188;
+        --accent: #FEF3C7;
+        --accent-foreground: #1E293B;
+        --card: #FFFFFF;
+        --card-foreground: #0F172A;
+        --destructive: #DC2626;
+        --border: #E2E8F0;
+        --input: #E2E8F0;
+        --ring: #2563EB;
+        --radius: 1rem;
+        --font-sans: Inter,sans-serif;
+        --font-heading: Inter,sans-serif;
+        --font-mono: JetBrains Mono, monospace;
+        --shadow-offset-x: 0;
+        --shadow-offset-y: 10;
+        --shadow-blur: 30;
+        --shadow-spread: -8;
+        --shadow-color: rgba(15, 23, 42, 0.12);
+        --tertiary-foreground: #FFFFFF;
+        --destructive-foreground: #FFFFFF;
+        --contrast-exempt: --background,--card,--destructive,--primary,--tertiary,--tertiary-foreground;
+        --secondary-text: #6E747C;
+        --accent-text: #7E734C;
+        }
+    </style>
+<style>
+      .brand-gradient { background-image: linear-gradient(135deg, var(--primary), var(--accent)); }
+      /* Theme toggle button – no page-wide transitions (prevents flash) */
+      .theme-toggle-btn {
+        cursor: pointer;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .theme-toggle-btn:active { transform: scale(0.96); }
+      .theme-toggle-btn img {
+        pointer-events: none;
+        width: 1.25rem;
+        height: 1.25rem;
+        object-fit: contain;
+        display: block;
+      }
+      .shadow-theme {
+        box-shadow:
+          calc(var(--shadow-offset-x, 0) * 1px) calc(var(--shadow-offset-y, 10) * 1px)
+          calc(var(--shadow-blur, 30) * 1px) calc(var(--shadow-spread, -8) * 1px)
+          var(--shadow-color, rgba(15, 23, 42, 0.12));
+      }
+
+      /* Brand colours used as TEXT resolve to a legibility-adjusted variant.
+       *
+       * --primary and friends are tuned to look right as FILLS; painted as text
+       * on the page they are routinely too light — a #16A34A "+8.4%" on a white
+       * card measures 3.3:1. The --*-text tokens are the same hue and chroma
+       * with lightness nudged just far enough to clear AA on the page and card
+       * surfaces, so fills keep the exact brand colour while text becomes
+       * readable.
+       *
+       * This block is intentionally UNLAYERED: unlayered declarations outrank
+       * every cascade layer, so these beat Tailwind's own text-* utilities. The
+       * var() fallbacks leave documents that predate the derived tokens
+       * rendering exactly as before.
+       */
+      .text-primary { color: var(--primary-text, var(--primary)); }
+      .text-secondary { color: var(--secondary-text, var(--secondary)); }
+      .text-tertiary { color: var(--tertiary-text, var(--tertiary)); }
+      .text-accent { color: var(--accent-text, var(--accent)); }
+      .text-destructive { color: var(--destructive-text, var(--destructive)); }
+    </style>
+<script>
+(function(){try{var t=localStorage.getItem('themePreference')||'light';document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<link rel="stylesheet" href="css/theme.css"/>
+</head>
+<body>
+<div class="welcome-page min-h-screen w-full bg-background flex flex-col relative"><header class="w-full border-b border-border bg-card"><div class="flex w-full items-center justify-between px-6 py-2"><div class="flex items-center gap-3"><div class="relative shrink-0 overflow-hidden rounded-xl bg-[#FFF200] h-10 w-10" style="line-height:0;"><img alt="STI Logo" class="block h-full w-full object-cover" src="assets/sti-logo-icon.png"/></div><div><p class="font-heading text-sm font-bold tracking-wide text-foreground">STI COLLEGE LEGAZPI</p><p class="text-xs text-muted-foreground">Voting System</p></div></div><div class="flex items-center gap-2">
+<div class="hidden items-center gap-2 md:flex">
+<span class="rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground" data-fill="title">SCHOOL ELECTION</span>
+<span class="rounded-full bg-tertiary px-3 py-1 text-xs font-bold text-white"><iconify-icon class="mr-1 align-middle text-white" style="color:#FFFFFF" icon="lucide:circle-check"></iconify-icon><span data-fill="badge">OPEN FOR VOTING</span></span>
+</div>
+
+</div></div></header><main class="wbg flex-1"><div class="wbg-layers" aria-hidden="false"><img class="wbg-fill" src="assets/sti-students-hero-top.jpg" alt="" aria-hidden="true"/><img class="wbg-img" src="assets/sti-students-hero.jpg" alt="STI College Legazpi students"/></div><div class="wbg-panel auth-light"><div class="w-full max-w-md px-5"><section class="relative"><div class="absolute -inset-5 rounded-[2rem] bg-secondary"></div><div class="relative overflow-hidden rounded-2xl border border-border bg-card shadow-md"><div class="bg-primary p-[clamp(.9rem,2.4vh,1.75rem)] text-primary-foreground"><div class="flex items-start justify-between"><div><p class="text-sm font-semibold opacity-90" data-fill="title">SCHOOL ELECTION</p><h2 class="mt-2 font-heading text-2xl font-bold text-balance">Ready when you are.</h2></div><div class="relative shrink-0 overflow-hidden rounded-xl bg-[#FFF200] h-11 w-11" style="line-height:0;"><img alt="STI Logo" class="block h-full w-full object-cover" src="assets/sti-logo-icon.png"/></div></div><p class="mt-[clamp(.4rem,1.2vh,.75rem)] max-w-md text-sm leading-snug opacity-90">Choose how you want to enter the system. Students can review candidates before they start.</p></div><div class="space-y-[clamp(.4rem,1.1vh,.75rem)] p-[clamp(.9rem,2.2vh,1.5rem)]"><button class="flex min-h-[clamp(2.75rem,5.6vh,3.5rem)] w-full items-center justify-between rounded-xl bg-primary px-5 text-left font-semibold text-primary-foreground shadow-md" data-uxm-link="Voter Sign In" data-uxm-link-frame="6adbf2a64b5af2cd38419ef2"><span class="flex items-center gap-3"><iconify-icon class="text-xl" icon="lucide:user"></iconify-icon>Voter Login</span><iconify-icon class="text-xl" icon="lucide:arrow-right"></iconify-icon></button><button class="flex min-h-[clamp(2.75rem,5.6vh,3.5rem)] w-full items-center justify-between rounded-xl border border-border bg-card px-5 text-left font-semibold text-foreground" data-uxm-link="Admin Sign In" data-uxm-link-frame="6adbf2a64b5af2cd38419ed2"><span class="flex items-center gap-3"><iconify-icon class="text-xl text-primary" icon="lucide:shield"></iconify-icon>Admin Login</span><iconify-icon class="text-xl text-muted-foreground" icon="lucide:arrow-right"></iconify-icon></button><button class="flex min-h-[clamp(2.5rem,5vh,3rem)] w-full items-center justify-between rounded-xl bg-secondary px-5 text-left font-semibold text-secondary-foreground" data-uxm-link="Voting Instructions" data-uxm-link-frame="6adbf5d840e4721be3bc262d"><span class="flex items-center gap-3"><iconify-icon class="text-xl" icon="lucide:circle-help"></iconify-icon>Voting Instructions</span><iconify-icon class="text-xl" icon="lucide:arrow-right"></iconify-icon></button><div class="flex items-center gap-3 rounded-xl bg-muted p-[clamp(.6rem,1.6vh,1rem)]"><iconify-icon class="text-xl text-primary" icon="lucide:info"></iconify-icon><p class="text-sm text-muted-foreground">Need help? Use your Voter Login and Password provided by the school office.</p></div></div></div></section><p class="mt-[clamp(1.5rem,3.4vh,2.5rem)] text-center text-sm text-muted-foreground">Voting period: <span class="font-semibold text-foreground" data-fill="period">—</span></p></div></div></main><footer class="border-t border-border px-6 py-2 text-center text-xs text-muted-foreground">STI College Legazpi • Online Voting System • Your vote is private</footer></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var toggleBtn = document.getElementById('theme-toggle');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (window.UI && typeof UI.toggleTheme === 'function') {
+        UI.toggleTheme();
+      } else {
+        var cur = 'light';
+        try { cur = localStorage.getItem('themePreference') || 'light'; } catch (err) {}
+        var next = cur === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('themePreference', next); } catch (err) {}
+        document.documentElement.setAttribute('data-theme', next);
+        document.documentElement.classList.toggle('dark', next === 'dark');
+      }
+      // Update a11y labels only (icons are CSS)
+      var theme = (window.UI && UI.getTheme) ? UI.getTheme() : (document.documentElement.getAttribute('data-theme') || 'light');
+      var dark = theme === 'dark';
+      toggleBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      toggleBtn.setAttribute('title', dark ? 'Light mode' : 'Dark mode');
+    });
+  }
+
+  // Navigation buttons only — do not attach handlers to every button on the page
+  var navMap = [
+    { test: function (l) { return l.indexOf('admin') >= 0; }, href: 'pages/admin/admin_sign_in.html' },
+    { test: function (l) { return l.indexOf('voter Login') >= 0 || l.indexOf('voter sign') >= 0; }, href: 'pages/voter/voter_sign_in.html' },
+    { test: function (l) { return l.indexOf('voting instructions') >= 0 || l.indexOf('instruction') >= 0; }, href: 'pages/voter/voting_instruction.html' }
+  ];
+  document.querySelectorAll('button').forEach(function (btn) {
+    if (btn.id === 'theme-toggle') return;
+    var label = (btn.textContent || '').trim().toLowerCase();
+    for (var i = 0; i < navMap.length; i++) {
+      if (navMap[i].test(label)) {
+        (function (href) {
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            window.STITransition ? STITransition.go(href) : (window.location.href = href);
+          });
+        })(navMap[i].href);
+        break;
+      }
+    }
+  });
+});
+</script><script src="js/db.js"></script><script src="js/ui.js"></script><script src="js/voter.js"></script></body></html>
